@@ -9,6 +9,11 @@ on:
     branches:
       - release
       - dev
+  # 合并队列（merge queue）必须在 merge_group 事件上运行检查
+  merge_group:
+    branches:
+      - release
+      - dev
   workflow_dispatch:
 
 jobs:

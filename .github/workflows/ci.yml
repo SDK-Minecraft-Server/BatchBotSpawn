@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - release
+      - dev
+  pull_request:
+    branches:
+      - release
+      - dev
+  # 合并队列（merge queue）必须在 merge_group 事件上运行检查
+  merge_group:
+    branches:
+      - release
+      - dev
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Validate plugin metadata and language files
+        run: |
+          python - <<'EOF'
+          import json
+          import pathlib
+          for path in ['mcdreforged.plugin.json', 'lang/zh_cn.json', 'lang/en_us.json']:
+              json.loads(pathlib.Path(path).read_text(encoding='utf-8'))
+              print('OK:', path)
+          EOF
+
+      - name: Verify plugin packaging
+        run: python -m mcdreforged pack -i . -o dist-check -n BatchBotSpawn-v0.2.0.mcdr

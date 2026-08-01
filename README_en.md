@@ -37,7 +37,7 @@ This project is inspired by [Walkersifolia/FastBotSpawn](https://github.com/Walk
 
 1. Put the plugin folder into the MCDR `plugins` directory.
 2. It is recommended to install `minecraft_data_api` as well.
-3. Restart MCDR or run `!!reload batch_bot_spawn` to load the plugin.
+3. Restart MCDR or run `!!MCDR reload plg` to load the plugin.
 
 ---
 

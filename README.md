@@ -37,7 +37,7 @@
 
 1. 将插件文件夹放入 MCDR 的 `plugins` 目录。
 2. 建议同时安装 `minecraft_data_api` 插件。
-3. 重启 MCDR 或执行 `!!reload batch_bot_spawn` 加载插件。
+3. 重启 MCDR 或执行 `!!MCDR reload plg` 加载插件。
 
 ---
 

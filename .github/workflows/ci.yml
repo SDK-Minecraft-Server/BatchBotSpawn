@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - release
+      - dev
+  pull_request:
+    branches:
+      - release
+      - dev
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Validate plugin metadata and language files
+        run: |
+          python - <<'EOF'
+          import json
+          import pathlib
+          for path in ['mcdreforged.plugin.json', 'lang/zh_cn.json', 'lang/en_us.json']:
+              json.loads(pathlib.Path(path).read_text(encoding='utf-8'))
+              print('OK:', path)
+          EOF
+
+      - name: Verify plugin packaging
+        run: python -m mcdreforged pack -i . -o dist-check -n BatchBotSpawn-v0.2.0.mcdr

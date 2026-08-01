@@ -1,0 +1,12 @@
+{
+  "id": "batch_bot_spawn",
+  "version": "0.2.0",
+  "name": "BatchBotSpawn",
+  "description": "A plugin for batch managing Carpet fake players",
+  "author": "oneIdler",
+  "link": "",
+  "dependencies": {},
+  "resources": [
+    "lang"
+  ]
+}

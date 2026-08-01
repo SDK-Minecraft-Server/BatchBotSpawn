@@ -1,0 +1,68 @@
+{
+  "help": {
+    "title": "§6---------- BatchBotSpawn Help ----------",
+    "line_pre": "§a!!b pre <prefix> ",
+    "line_suf": "§a!!b suf <suffix> ",
+    "line_limit": "§a!!b limit <number> ",
+    "line_def_num": "§a!!b def_num <number> ",
+    "line_clear": "§a!!b clear ",
+    "line_spawn": "§a!!b spawn [name] [min] [max] ",
+    "line_drop": "§a!!b drop [name] [min] [max] ",
+    "line_kill": "§a!!b kill [name] [min] [max] ",
+    "line_list": "§a!!b list [name] ",
+    "desc_pre": "§7Set bot name prefix, keep consistent with carpet, leave empty if none (current: \"{0}\")",
+    "desc_suf": "§7Set bot name suffix, keep consistent with carpet, leave empty if none (current: \"{0}\")",
+    "desc_limit": "§7Set max number of bots per operation (current: {0})",
+    "desc_def_num": "§7Set default number of bots to spawn (current: {0})",
+    "desc_clear": "§7Clear bot name prefix and suffix",
+    "desc_spawn": "§7Spawn bots in batch (default 1~{0})",
+    "desc_drop": "§7Make bots drop all items in batch (default 1~{0})",
+    "desc_kill": "§7Kick bots offline in batch (default 1~{0})",
+    "desc_list": "§7List online bots matching the current name rule",
+    "note_name": "§7[name] [min] [max] are all optional: no args = default 1~{0}; 1 number = a single index; 2 numbers = an index range; [name] is an optional custom name (put it first), then 1 number = a single index for that name, 2 numbers = an index range for that name",
+    "note_name_limit": "§7Name rules: [name] must be 1-16 letters, digits or underscores, and the final bot name (prefix + name/index + suffix) must not exceed 16 characters",
+    "note_limit": "§7Note: max bot count per operation is {0}, config commands require admin permission"
+  },
+  "config": {
+    "prefix_set": "§aBot name prefix set to \"{0}\"",
+    "suffix_set": "§aBot name suffix set to \"{0}\"",
+    "clear": "§aBot name prefix and suffix cleared",
+    "limit_set": "§aMax bot count per operation set to {0}",
+    "def_num_set": "§aDefault bot spawn count set to {0}",
+    "def_num_exceed": "§cDefault count cannot exceed max count {0}"
+  },
+  "spawn": {
+    "player_only": "§cThis command can only be executed by a player",
+    "all_skipped": "§e{0} bots are already online, nothing to spawn",
+    "result": "§aSent spawn commands for {0} bots",
+    "result_skipped": "§aSent spawn commands for {0} bots, §e{1} bots already online skipped",
+    "verify_result": "§7Verified: {0}/{1} bots are online now"
+  },
+  "drop": {
+    "none_online": "§e{0} bots are offline, all skipped",
+    "success": "§aSent drop command to {0} bots",
+    "success_skipped": "§aSent drop command to {0} bots, §e{1} offline skipped"
+  },
+  "kill": {
+    "none_online": "§e{0} bots are offline, all skipped",
+    "success": "§aSent kill command to {0} bots",
+    "success_skipped": "§aSent kill command to {0} bots, §e{1} offline skipped"
+  },
+  "list": {
+    "none": "§7No matching online bots",
+    "title": "§aMatching online bots ({0}): ",
+    "hover": "§7Click to suggest the kill command"
+  },
+  "error": {
+    "invalid_range": "§cEnd index cannot be less than start index",
+    "arg_two_numbers": "§cInvalid argument format: expected two numbers",
+    "arg_name_num_num": "§cInvalid argument format: expected name number number",
+    "arg_too_many": "§cToo many arguments",
+    "exceed_limit": "§cAt most {0} bots per operation, requested {1}",
+    "invalid_start": "§cIndexes must be positive integers (≥ 1)",
+    "invalid_name": "§cInvalid name: must be 1-16 letters, digits or underscores",
+    "invalid_name_list": "§cSkipped {1} invalid bot names: {0}",
+    "name_too_long": "§cBot name \"{0}\" is too long ({1} chars, max {2})",
+    "name_illegal": "§cBot name \"{0}\" contains illegal characters (only letters, digits, underscores)"
+  }
+}

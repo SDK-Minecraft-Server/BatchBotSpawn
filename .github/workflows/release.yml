@@ -1,0 +1,48 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Verify tag matches plugin version
+        run: |
+          TAG_VERSION="${GITHUB_REF_NAME#v}"
+          PLUGIN_VERSION=$(python -c "import json; print(json.load(open('mcdreforged.plugin.json'))['version'])")
+          if [ "$TAG_VERSION" != "$PLUGIN_VERSION" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} does not match plugin version ${PLUGIN_VERSION}"
+            exit 1
+          fi
+
+      - name: Pack plugin
+        run: |
+          VERSION=$(python -c "import json; print(json.load(open('mcdreforged.plugin.json'))['version'])")
+          python -m mcdreforged pack -i . -o dist -n "BatchBotSpawn-v${VERSION}.mcdr"
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/*.mcdr --generate-notes --title "BatchBotSpawn ${GITHUB_REF_NAME}"
